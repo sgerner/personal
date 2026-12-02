@@ -1,6 +1,15 @@
 import { SITE_URL } from '$lib/config/site';
 
-const routes = ['/', '/gallery', '/advocacy', '/projects'];
+import { POSTS } from '$lib/blog/posts.js';
+
+const routes = [
+	'/',
+	'/gallery',
+	'/advocacy',
+	'/projects',
+	'/blog',
+	...POSTS.map((p) => `/blog/${p.slug}`)
+];
 
 export async function GET() {
 	const headers = {

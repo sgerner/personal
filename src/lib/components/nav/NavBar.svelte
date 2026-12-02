@@ -11,7 +11,8 @@
 		Heart,
 		FolderGit2,
 		MoreHorizontal,
-		ExternalLink
+		ExternalLink,
+		BookOpen
 	} from '@lucide/svelte';
 	import { onMount } from 'svelte';
 	import { SITE_TITLE } from '$lib/config/site';
@@ -51,7 +52,8 @@
 		{ href: '/', label: 'Home', icon: Home },
 		{ href: '/gallery', label: 'Gallery', icon: Gallery },
 		{ href: '/advocacy', label: 'Advocacy', icon: Heart },
-		{ href: '/projects', label: 'Projects', icon: FolderGit2 }
+		{ href: '/projects', label: 'Projects', icon: FolderGit2 },
+		{ href: '/blog', label: 'Blog', icon: BookOpen }
 	];
 </script>
 
@@ -103,7 +105,8 @@
 					aria-label={route.label}
 					onclick={(event) => handleNavigation(event, route.href)}
 					class="flex flex-1 items-center justify-center py-4 transition-colors {page.url
-						.pathname === route.href
+						.pathname === route.href ||
+					(route.href !== '/' && page.url.pathname.startsWith(route.href + '/'))
 						? 'preset-filled-primary-500'
 						: 'hover:bg-surface-800'}"
 				>
@@ -145,7 +148,8 @@
 					href={route.href}
 					onclick={(event) => handleNavigation(event, route.href)}
 					class="flex w-full flex-col items-center justify-center p-4 transition-colors {page.url
-						.pathname === route.href
+						.pathname === route.href ||
+					(route.href !== '/' && page.url.pathname.startsWith(route.href + '/'))
 						? 'preset-filled-primary-500'
 						: 'hover:bg-surface-800'}"
 				>
